@@ -114,14 +114,17 @@ Example: 101010 (Binary) = 42 (Decimal)
 
 Example 192.168.1.1
 
-| 192 / 2 = 96 | Remainder 0 |
-| 96 / 2 = 42 | Remainder 0 |
-| 42 / 2 = 24 |  Remainder 0 |
-| 24 / 2 = 12 | Remainder 0 |
-| 12 / 2 = 6 | Remainder 0 |
-| 6 / 2 = 3 | Remainder 0 |
-| 3 / 2 = 1 | Remainder 1 |
-| 1 / 2 = 0 | Remainder 1 |
+
+| Calculation | Remainder |
+|---|---|
+| 192 / 2 = 96 | 0 |
+| 96 / 2 = 48 | 0 |
+| 48 / 2 = 24 | 0 |
+| 24 / 2 = 12 | 0 |
+| 12 / 2 = 6 | 0 |
+| 6 / 2 = 3 | 0 |
+| 3 / 2 = 1 | 1 |
+| 1 / 2 = 0 | 1 |
 
 Binary from bottom up = 11000000
 
