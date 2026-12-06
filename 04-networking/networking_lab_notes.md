@@ -58,7 +58,7 @@ A domain name gives the website a much easier address to remember and share.
 
 For this project, I wanted to use my own domain rather than relying on the default AWS EC2 address.
 
-**Screenshot 1 — Cloudflare domain registration**
+<img src="./networking_lab_screenshots/Domain.png">
 
 Insert a screenshot of the Cloudflare dashboard showing that `yusufn.co.uk` is registered.
 
@@ -88,7 +88,7 @@ EC2 stands for Elastic Compute Cloud. It is an AWS service that allows you to cr
 
 Instead of running a web server on my own computer, I used an EC2 instance to host the website so that it could be accessed over the internet.
 
-**Screenshot 2 — AWS EC2 instance**
+<img src="./networking_lab_screenshots/EC2 Instance.png">
 
 Insert a screenshot of the EC2 console showing:
 
@@ -125,9 +125,8 @@ SSH allows me to securely access a remote Linux server through the terminal with
 
 Once connected, I was able to run Linux commands directly on the EC2 instance.
 
-**Screenshot 3 — Successful SSH connection**
+<img src="./networking_lab_screenshots/Whoami.png">
 
-Insert a screenshot showing your terminal connected to the Ubuntu server.
 
 Do not display or upload the contents of any `.pem` private key.
 
@@ -203,7 +202,7 @@ The service showed:
 
 This confirmed that NGINX had installed and started successfully.
 
-**Screenshot 4 — NGINX running**
+<img src="./networking_lab_screenshots/Status NGINX.png">
 
 Insert a screenshot of the terminal showing the output of `sudo systemctl status nginx`, including `active (running)`.
 
@@ -254,7 +253,7 @@ I needed these rules because I wanted my website to be publicly accessible rathe
 
 SSH access also needs to be allowed separately so I can administer the server. Ideally, SSH should be restricted to trusted IP addresses rather than being open to everyone.
 
-**Screenshot 5 — AWS security group inbound rules**
+<img src="./networking_lab_screenshots/EC2 Security Groups.png">
 
 Insert a screenshot of the AWS security group showing both:
 
@@ -286,9 +285,8 @@ It showed that:
 - NGINX was running correctly.
 - The web server was responding to browser requests.
 
-**Screenshot 6 — Default NGINX welcome page**
 
-Insert a screenshot showing the default NGINX welcome page in your browser, accessed through `http://18.169.165.33`.
+`http://18.169.165.33`.
 
 ---
 
@@ -354,7 +352,7 @@ Both checks returned:
 
 This confirmed that my domain was pointing to the correct EC2 public IP address.
 
-**Screenshot 7 — Cloudflare DNS A record**
+<img src="./networking_lab_screenshots/DNS ARecord.png">
 
 Insert a screenshot of the Cloudflare DNS settings showing:
 
@@ -363,9 +361,8 @@ Insert a screenshot of the Cloudflare DNS settings showing:
 - Content: `18.169.165.33`.
 - Proxy status: DNS only.
 
-**Screenshot 8 — DNS verification**
+<img src="./networking_lab_screenshots/nslookup.png">
 
-Insert a screenshot of your terminal showing `nslookup` or `dig +short` returning `18.169.165.33`.
 
 ---
 
@@ -421,9 +418,8 @@ My custom homepage appeared successfully.
 
 This confirmed that NGINX was now serving my own HTML page rather than just its default welcome page.
 
-**Screenshot 9 — My custom website**
+<img src="./networking_lab_screenshots/Hosted Web Browser.png">
 
-Insert a screenshot of the completed homepage showing your custom design in the browser.
 
 ---
 
@@ -544,9 +540,8 @@ HTTPS encrypts the communication between a visitor's browser and the web server.
 
 It also allows the browser to verify the website's certificate, helping protect visitors from unauthorised interception or tampering.
 
-**Screenshot 10 — Successful Certbot installation**
+<img src="./networking_lab_screenshots/HTTPS.png">
 
-Insert a screenshot showing the Certbot success message confirming that HTTPS was enabled for `yusufn.co.uk`.
 
 ---
 
@@ -605,12 +600,7 @@ In this case, it confirms that anyone visiting the HTTP version of my domain is 
 
 This means visitors do not need to manually type `https://` to access the secure version.
 
-**Screenshot 11 — HTTPS and HTTP testing**
-
-Insert a terminal screenshot showing both results:
-
-- HTTPS returning `200 OK`.
-- HTTP returning `301 Moved Permanently` with the HTTPS destination.
+<img src="./networking_lab_screenshots/curl test.png">
 
 ---
 
@@ -647,9 +637,8 @@ This confirmed that the simulated renewal process completed successfully.
 
 It gave me confidence that Certbot could renew my certificate when required, without me having to manually request a new certificate each time.
 
-**Screenshot 12 — Successful certificate renewal test**
 
-Insert a screenshot of the terminal showing the successful `certbot renew --dry-run` result.
+
 
 ---
 
@@ -688,14 +677,8 @@ I successfully confirmed that:
 - HTTP redirected to HTTPS with `301 Moved Permanently`.
 - Certbot's simulated renewal completed successfully.
 
-**Screenshot 13 — Final live website**
 
-Insert a final browser screenshot showing:
-
-`https://yusufn.co.uk`
-
-Make sure the browser address bar shows the HTTPS address and your completed homepage.
-
+<img src="./networking_lab_screenshots/HTTPS Web Browser.png">
 ---
 
 ## 14. What I Learned From This Project
