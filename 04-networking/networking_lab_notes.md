@@ -60,7 +60,6 @@ For this project, I wanted to use my own domain rather than relying on the defau
 
 <img src="./networking_lab_screenshots/Domain.png">
 
-Insert a screenshot of the Cloudflare dashboard showing that `yusufn.co.uk` is registered.
 
 ---
 
@@ -90,7 +89,6 @@ Instead of running a web server on my own computer, I used an EC2 instance to ho
 
 <img src="./networking_lab_screenshots/EC2 Instance.png">
 
-Insert a screenshot of the EC2 console showing:
 
 - Instance ID.
 - Instance state.
@@ -99,7 +97,6 @@ Insert a screenshot of the EC2 console showing:
 - Region.
 - Public IPv4 address: `18.169.165.33`.
 
-Make sure no private keys or sensitive credentials are visible.
 
 ### Step 3 — Connecting to the instance using SSH
 
@@ -204,7 +201,6 @@ This confirmed that NGINX had installed and started successfully.
 
 <img src="./networking_lab_screenshots/Status NGINX.png">
 
-Insert a screenshot of the terminal showing the output of `sudo systemctl status nginx`, including `active (running)`.
 
 ---
 
@@ -255,7 +251,6 @@ SSH access also needs to be allowed separately so I can administer the server. I
 
 <img src="./networking_lab_screenshots/EC2 Security Groups.png">
 
-Insert a screenshot of the AWS security group showing both:
 
 - HTTP — TCP port 80.
 - HTTPS — TCP port 443.
@@ -354,7 +349,6 @@ This confirmed that my domain was pointing to the correct EC2 public IP address.
 
 <img src="./networking_lab_screenshots/DNS ARecord.png">
 
-Insert a screenshot of the Cloudflare DNS settings showing:
 
 - Type: A.
 - Name: @.
