@@ -1,156 +1,449 @@
-# Linux
+# Linux Learning Notes 🐧
 
-## Commands:
-
-- ls - list the contents in the directory you are in. a- shows hidden directories (Hidden directories start with . -l list the full details of the directory including permissions. -R to see all contents in directory.
-- cd - change directory. Use "" or \ when changing to a directory with spaces in its name.
-- pwd - tells you which folder you are in.
-- touch - create a new file & update timestamp of existing file.
-- rm - remove file and directories. -r to remove directories that are not empty.
-- cp - make a copy of files and its contents.-r used to copy directories.
-- mv- move and rename files.
-- mkdir - make a directory. -p create directory within a directory. Use "" or \ to represent the space if the name of the directory is name involves spaces.
-- rmdir - remove empty directory.
-- . - the current directory.
-- .. - parent directory of the current directory to move up one folder level.
-- sudo - runs the command as super user. su switches to the root user to run multiple commands without having to keep typing sudo.
-- rm -rf / - remove everything in the linux file system (would need to run this command as sudo su).
-- echo - writing text with a selected file (text must start and end with ""). > to chose the file the text is going to be written in. 1 > will overwrite all text in the file. 2 >> will add a new line to the file. can be used to create a new file that doesn't exist and write the text into the newly created file.
-- cat - look at the contents in a file. Can combine the content of two files into an new file. Can also add the contents of one file into another file using >>.
-- grep - search for specific words inside a file (specific word must start and end with "").
-- apt - used to install and update software.
-- chsh -s - change default shell.
-- head - shows the first 10 lines of content a chosen file. Can use -n to see a specified number of lines in the chosen file from the top down.
-- tail - shows the last 10 lines of content in the chosen file. Can use -n to see the a specified number of lines in the chosen file from the bottom up.
-- Vim - edit existing file or create and edit non-existing file.3 main modes; command = delete text & copy lines, insert(I) = inset & edit text, visual(V) = selecting text in a visual format. press Esc to switch between modes. To exit :wq! (forced write & quit) or :q! (forced quit without saving changes). :set number/: set nonumber to add numbers to the lines.
-- chmod - change permissions of files & directory. Follow command with u (user), g (group), o(other/everyone) and then the + or - symbol to grand or revoke permissions to the specified file or directory at the end of the command. There are no spaces when assigning the permissions. If u,g,o are not specified it will grant that permission to everyone. Can also change permissions using numeric values. 4 = r, 2 - w, 1 = x. users goes in 100s, groups goes in 10s and other goes in 1s. To give multiple permissions, you can pair the specified sections with = followed by the permission you want to grant.
-- chown - change ownership of a file. Requires sudo. After command, specify new owner then the file. Can change owner and group together by specifying owner followed by : and then the group. To change ownership of directory & contents, use -R, same as changing owner and group.
-- chgrp - change group of a file. Follows same format as chown.
-- file ./* - lists the file types of all the files in the current directory.
-- dir ./* - lists all the files in in multiple directories.
+These notes cover Linux fundamentals, filesystem navigation, file management, permissions, users, groups, shells, environment variables, aliases, package management, Vim and SSH.
 
 ---
 
-## Navigate vim text editor:
+## 1. Introduction to Linux
 
-- h - move left
-- j - move down
-- k - move up
-- l - move right
-- 0 - start of the line
-- $ - end of the line
-- w - forward by a word
-- b - backwards by a word
-- :(number) - move to specific line (command)
-- /(word) - search for specific word (command)
-- n - move to the next recuing searched word
-- N - move to previous reoccurring searched word
-- dd - delete entire line
-- D - Deletes anything Infront of the cursor
-- yy - copy entire line
-- p - paste entire line
-- u - undo last change
-- ctrl +r - redo
+Linux is an open-source operating system (OS). It manages the computer's hardware and software and allows users to interact with the system through commands.
 
----
+### Linux filesystem
 
-Shell - this is like a translator that translates your commands to the OS for it to run the command. different shells can be used for different purpose and provide different features.
+Linux uses a hierarchical filesystem structure. Everything starts from the root directory.
 
+| Symbol | Meaning |
+|---|---|
+| `/` | Root directory – the starting point of the Linux filesystem. |
+| `.` | Current directory – the directory you are currently in. |
+| `..` | Parent directory – the directory one level above your current location. |
+| `~` | Home directory – the personal directory belonging to your user. |
 
-echo $SHELL - to view what shell is being used.
-cat /etc/shells - to see the shells available in the current OS.
+**Examples:**
 
+```bash
+cd ..
+```
+Moves up one directory level.
 
-/ - represents the root of the directory, the starting point of the linux file system.
+```bash
+cd /
+```
+Takes you to the root directory.
 
---- 
-
-## Users:
-
-- Add new user - sudo useradd followed by the name of of the user. sudo passwd to add password and prompt to create new password. su - followed by the name of user you want to switch to change user.
-- sudo usermod -aG (name of group) - add user to the specified group. To add user to multiple groups, sperate the name of multiple groups with a ,.
-- sudo deluser (name of user) sudo - to revoke sudo permission.
+```bash
+cd ~
+```
+Takes you to your home directory.
 
 ---
 
-Groups:
+## 2. Basic Linux Commands
 
-- cat /etc/group - file that contains all the groups that contain in the linux file system.
-- sudo groupadd (group name) - create new group.
-- sudo gpasswd -d (name of user)(name of group) - remove specified user from specified group.
-- sudo groupdel (name of group) - remove group.
+### `ls` – List directory contents
 
---- 
+Displays the files and directories in your current location.
 
-## Standard Streams:
+```bash
+ls
+```
 
-- There are 3 standard streams, input (manually typing a command), output (results produces by a command) & error (problem encountered by a command).
-- 2> - redirect errors to specified file.
-- &> - redirect standard output & error to the same file.
-- /dev/null - file that deletes anything that is put in it.
+Useful options:
+
+| Command | What it does |
+|---|---|
+| `ls -a` | Shows all files, including hidden files. |
+| `ls -l` | Displays detailed information, including permissions, ownership and file size. |
+| `ls -R` | Displays directory contents recursively, including subdirectories. |
+| `ls -la` | Combines detailed information with hidden files. |
+
+**Hidden files:** Files beginning with a dot (`.`) are hidden by default.
+
+### `cd` – Change directory
+
+Moves you from one directory to another.
+
+```bash
+cd Documents
+```
+
+To move into a directory with spaces in its name, use quotation marks or a backslash.
+
+```bash
+cd "My Documents"
+```
+
+Or:
+
+```bash
+cd My\ Documents
+```
+
+### `pwd` – Print working directory
+
+Displays the full path of the directory you are currently in.
+
+```bash
+pwd
+```
+
+### `touch` – Create a file
+
+Creates a new, empty file.
+
+```bash
+touch file.txt
+```
+
+If the file already exists, `touch` updates its timestamps rather than replacing its contents.
+
+### `mkdir` – Make directory
+
+Creates a new directory.
+
+```bash
+mkdir Documents
+```
+
+Use `-p` to create nested directories, including parent directories that do not already exist.
+
+```bash
+mkdir -p Documents/Work/Projects
+```
+
+For directory names containing spaces:
+
+```bash
+mkdir "My Documents"
+```
+
+### `rmdir` – Remove directory
+
+Removes an empty directory.
+
+```bash
+rmdir Documents
+```
+
+It will not remove a directory containing files or other directories.
+
+### `rm` – Remove files and directories
+
+Removes a file.
+
+```bash
+rm file.txt
+```
+
+Use `-r` to remove directories and their contents recursively.
+
+```bash
+rm -r Documents
+```
+
+Use `-f` to force removal without prompting for confirmation.
+
+```bash
+rm -rf Documents
+```
+
+**Warning:** `rm -rf /` attempts to remove the entire Linux filesystem. Modern Linux systems commonly protect against this particular command, but it is extremely destructive and should never be run.
+
+### `cp` – Copy files and directories
+
+Copies a file and its contents.
+
+```bash
+cp file.txt copy.txt
+```
+
+Use `-r` to copy directories and their contents.
+
+```bash
+cp -r Documents Documents-copy
+```
+
+### `mv` – Move or rename files
+
+Moves a file to another directory.
+
+```bash
+mv file.txt Documents/
+```
+
+Renames a file when the source and destination are in the same directory.
+
+```bash
+mv oldname.txt newname.txt
+```
+
+### `file` – Identify file types
+
+Identifies the type of a file.
+
+```bash
+file file.txt
+```
+
+To identify all files in the current directory:
+
+```bash
+file ./*
+```
+
+### `dir` – List directory contents
+
+Displays directory contents in a basic listing format.
+
+```bash
+dir
+```
+
+To list the contents of the current directory:
+
+```bash
+dir ./*
+```
 
 ---
 
-## Environment variables:
+## 3. Working with Files and Text
 
-- These are stored pieces of information that linux can use.
-- printenv or evn - show all environment variables.
-- export name=(content to put in the variable) - creates a temporaty variable for the current session.
-- To add permanent environment vaiable, add temporary command to the shell config file.
+### `echo` – Display or write text
+
+Displays text in the terminal.
+
+```bash
+echo "Hello World"
+```
+
+You can also write text into a file using redirection.
+
+```bash
+echo "Hello World" > file.txt
+```
+
+This creates the file if it does not exist, or overwrites its existing contents.
+
+To append text without overwriting the existing contents:
+
+```bash
+echo "Another line" >> file.txt
+```
+
+Quotation marks are useful when the text contains spaces or special characters.
+
+### `cat` – Display file contents
+
+Displays the contents of a file.
+
+```bash
+cat file.txt
+```
+
+You can combine the contents of two files into a new file.
+
+```bash
+cat file1.txt file2.txt > newfile.txt
+```
+
+To append the contents of one file to another:
+
+```bash
+cat file1.txt >> file2.txt
+```
+
+### `grep` – Search inside files
+
+Searches for specific words or patterns within a file.
+
+```bash
+grep "Linux" file.txt
+```
+
+Quotation marks are particularly useful when searching for phrases containing spaces.
+
+Useful options:
+
+| Command | What it does |
+|---|---|
+| `grep -i` | Ignores uppercase and lowercase differences. |
+| `grep -n` | Displays the line number containing the match. |
+| `grep -r` | Searches recursively through directories. |
+| `grep -v` | Displays lines that do not contain the search pattern. |
+
+Example:
+
+```bash
+grep -n "Linux" file.txt
+```
+
+### `head` – Display the beginning of a file
+
+Displays the first 10 lines of a file by default.
+
+```bash
+head file.txt
+```
+
+Use `-n` to specify how many lines you want to display.
+
+```bash
+head -n 5 file.txt
+```
+
+This displays the first five lines.
+
+### `tail` – Display the end of a file
+
+Displays the last 10 lines of a file by default.
+
+```bash
+tail file.txt
+```
+
+Use `-n` to specify how many lines you want to display.
+
+```bash
+tail -n 5 file.txt
+```
+
+This displays the last five lines.
 
 ---
 
-## Aliases:
+## 4. Standard Streams and Redirection
 
-- alias - view current aliases. To create temporary aliase, use the command followed by name of alias, then = '' and what you want the alias to do in the quotation marks.
-- To create a permanent alias, add to the shell config file.
+Linux uses three standard streams to handle input, output and errors.
+
+| Stream | Number | Meaning |
+|---|---:|---|
+| Standard input (stdin) | `0` | Information supplied to a command, usually through the keyboard. |
+| Standard output (stdout) | `1` | The normal results produced by a command. |
+| Standard error (stderr) | `2` | Error messages produced by a command. |
+
+### Redirection operators
+
+Redirection allows you to send command output or errors into files instead of displaying them in the terminal.
+
+| Operator | What it does |
+|---|---|
+| `>` | Redirects standard output and overwrites the destination file. |
+| `>>` | Redirects standard output and appends to the destination file. |
+| `1>` | Explicitly redirects standard output and overwrites the destination file. |
+| `2>` | Redirects error output and overwrites the destination file. |
+| `2>>` | Redirects error output and appends to the destination file. |
+| `&>` | Redirects both standard output and standard error to the same file, overwriting it. |
+
+**Examples:**
+
+Redirect normal output:
+
+```bash
+ls > output.txt
+```
+
+Append normal output:
+
+```bash
+ls >> output.txt
+```
+
+Redirect errors:
+
+```bash
+ls missingfile 2> errors.txt
+```
+
+Append errors:
+
+```bash
+ls missingfile 2>> errors.txt
+```
+
+Redirect both output and errors:
+
+```bash
+ls Documents missingfile &> results.txt
+```
+
+### `/dev/null`
+
+`/dev/null` is a special file that discards anything sent to it. It is commonly used when you do not want command output or errors displayed or saved.
+
+Discard standard output:
+
+```bash
+command > /dev/null
+```
+
+Discard error output:
+
+```bash
+command 2> /dev/null
+```
+
+Discard both:
+
+```bash
+command &> /dev/null
+```
 
 ---
 
-## OTW Bandit passwords:
+## 5. Linux Permissions
 
-- bandit0
+Linux uses permissions to control who can read, write or execute files and directories.
 
-- 6y2kwnwK6grgvwvpvLaa2T1cpFEKOhNR
+There are three permission categories:
 
-- PK8fYLZg2hnHSz83plBL1iEPKdD3QToB
+| Category | Symbol | Meaning |
+|---|---|---|
+| User | `u` | The owner of the file. |
+| Group | `g` | Users belonging to the file's group. |
+| Other | `o` | Everyone else. |
 
-- 7ZZ2LFrykP2zEyvBl4m3clcL7tGYJPME
+There are three main permissions:
 
-- xzTXq1rDJQVVAzdv5cHq1TQytTWufAMq
+| Permission | Symbol | Numeric value | Meaning |
+|---|---|---:|---|
+| Read | `r` | 4 | View file contents. |
+| Write | `w` | 2 | Modify file contents. |
+| Execute | `x` | 1 | Execute a file or access a directory. |
 
-- 6C7h9GD8M6ai5nr7wo1RonrzFjj9yIrG
+### `chmod` – Change permissions
 
-- pXa26xhMWaC2SvDotA4r9EgZkulOeSBW
+Changes the permissions of files and directories.
 
-- Bmnnvf82KzQlfxgAI2d1zYbr1u9pr3E3
+There are two main ways to assign permissions: symbolic values and numeric values.
 
-- VR1ljMayciFxbnUokuQmJFw6QC9VKtub
+### Symbolic permissions
 
-- EjmOSvuAu7sGAHqHVcBDPirRe9T03kxl
+The command follows this structure:
 
-- B0s2khmbT9u0geKuOoVGW3JZKhndE3BG
+```bash
+chmod [user/group/other][+/-/=][permission] file
+```
 
-- pYfOY6HwUsDj5rL9UvyhU7MCmv8vN5Ro
+| Symbol | Meaning |
+|---|---|
+| `u` | User |
+| `g` | Group |
+| `o` | Other |
+| `a` | All users |
+| `+` | Grant permission |
+| `-` | Remove permission |
+| `=` | Set permissions exactly as specified |
 
-- GROozWPO8QyN0mGrjUkID0WCYkZiQxrN
+Examples:
 
-- qQYQiHOBPR8zR61qxYqX45quvihF2uzk
+Give the owner execute permission:
 
-- command to connect to 14 using ssh - ssh -i ~/sshkey.private -p 2220 bandit14@bandit.labs.overthewire.org
+```bash
+chmod u+x file.txt
+```
 
-- aaWecNkG4FhxJQxz07uiwzVP6bJiYS65
+Remove write permission from the group:
 
-- pbLYuZtTg4MgaqfJx8jbA9gKKGqM68A7
-
-- kS0Hf0u5HiXFwKMKFqXvPdOTNGGa0X8V
-
-- ssh -i bandit17.key -p 2220 bandit17@bandit.labs.overthewire.org
-
-- OQxXZjELndr90zuhOTDYBEomI0SZITXI
-
-- KpsOfPkcP7i1FlIExk2QEjyt6dw8dxZI
-
-- 4pIjcunZ0fK2vmp3IwfG8Vf7VhxD6pOA
-
-- bW9kBv5WC3P4yoDyf12LSdGuNz5ka6hY
+```bash
+chmod g-w file.txt
